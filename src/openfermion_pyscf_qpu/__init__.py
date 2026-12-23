@@ -1,6 +1,5 @@
-"""OpenFermion-PySCF adapter for https://qpu.uuidna.com/api/mcp."""
+"""OpenFermion-PySCF adapter: H2 STO-3G computed locally with upstream OpenFermion-PySCF."""
 
-from .mcp_client import DEFAULT_ENDPOINT, call_tool
 from .adapter import REPOSITORY, hydrogen_sto3g, quantumlib_metadata
 
-__all__ = ["DEFAULT_ENDPOINT", "REPOSITORY", "call_tool", "hydrogen_sto3g", "quantumlib_metadata"]
+__all__ = ["REPOSITORY", "hydrogen_sto3g", "quantumlib_metadata"]

@@ -1,21 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assertProofReceipt, callQpuTool, callQpuToolExpectError, getQuantumlibEntry, listQpuTools, REPOSITORY, runModelProbe } from "../src/index.ts";
+import { hydrogenSto3g, quantumlibMetadata, REPOSITORY } from "../src/index.ts";
 
-test(`${REPOSITORY} TypeScript adapter connects cleanly and tests all mapped tools`, async () => {
-  const { tools } = await listQpuTools();
-  assert.ok(tools.some((t) => t.name === "chemistry-simulation"));
-  const meta = await getQuantumlibEntry();
-  assert.equal(meta.structuredContent.repositories[0].sealed, true);
-  assertProofReceipt(meta);
-
-  const probe = await runModelProbe();
-  assertProofReceipt(probe);
-  assert.equal((probe.structuredContent.molecule as { bondLength: number }).bondLength, 0.7414);
-
-  const jw = await callQpuTool("chemistry-simulation", { fermion: "1.0 [0^ 0]\n" });
-  assertProofReceipt(jw);
-  assert.ok((jw.structuredContent.terms as unknown[]).length >= 1);
-
-  await callQpuToolExpectError("chemistry-simulation", { bond_length: -2 });
+test(`${REPOSITORY} TypeScript adapter computes locally through upstream OpenFermion-PySCF`, () => {
+  assert.equal(quantumlibMetadata().package, "openfermionpyscf");
+  const h2 = hydrogenSto3g(0.7414);
+  assert.equal(h2.molecule.bondLength, 0.7414);
+  assert.ok(Math.abs(h2.molecule.hartreeFock - -1.1167) < 1e-3);
+  assert.ok(Math.abs(h2.molecule.fci - -1.1373) < 1e-3);
+  assert.throws(() => hydrogenSto3g(-2), /positive/);
 });

@@ -3,23 +3,15 @@
   "version": "1.1.1",
   "private": true,
   "type": "module",
-  "description": "OpenFermion-PySCF adapter for https://qpu.uuidna.com/api/mcp",
+  "description": "OpenFermion-PySCF adapter computing locally with upstream OpenFermion-PySCF (https://github.com/quantumlib/OpenFermion-PySCF)",
   "license": "CC-BY-NC-ND-4.0",
   "author": "Tsvetan Rouschev (https://orcid.org/0009-0000-7312-9778)",
   "exports": {
     ".": "./src/index.ts"
   },
-  "qpu": {
-    "version": "1.1.1",
-    "endpoint": "https://qpu.uuidna.com/api/mcp",
-    "repository": "OpenFermion-PySCF",
-    "tools": [
-      "chemistry-simulation"
-    ]
-  },
   "scripts": {
     "test": "node --test tests/adapter.test.ts",
-    "test:native": "PYTHONPATH=src python3 -m unittest discover -s tests -v",
+    "test:native": "PYTHONPATH=src ${PYTHON:-python3} -m unittest discover -s tests -v",
     "test:all": "npm run test:native && npm test"
   }
 }

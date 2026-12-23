@@ -1,9 +1,10 @@
 [project]
 name = "openfermion-pyscf-qpu"
 version = "1.1.1"
-description = "OpenFermion plugin to interface with the electronic structure package PySCF. \u2014 adapter for qpu.uuidna.com"
+description = "OpenFermion plugin to interface with the electronic structure package PySCF. \u2014 local adapter over upstream OpenFermion-PySCF"
 license = { text = "CC-BY-NC-ND-4.0" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
+dependencies = ["openfermionpyscf>=0.5", "pyscf"]
 
 [build-system]
 requires = ["setuptools"]
